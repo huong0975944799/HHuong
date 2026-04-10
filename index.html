@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Profile - Nguyen Thu Huong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #f7f3ea;
+      --bg-2: #f2e6cf;
+      --card: rgba(255, 255, 255, 0.84);
+      --text: #1f2937;
+      --muted: #4b5563;
+      --accent: #d97706;
+      --accent-2: #0f766e;
+      --shadow: 0 20px 60px rgba(31, 41, 55, 0.18);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(217, 119, 6, 0.22), transparent 26%),
+        radial-gradient(circle at 86% 80%, rgba(15, 118, 110, 0.2), transparent 26%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(75px);
+      z-index: -1;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+
+    .glow.left {
+      background: rgba(217, 119, 6, 0.28);
+      top: -120px;
+      left: -90px;
+    }
+
+    .glow.right {
+      background: rgba(15, 118, 110, 0.28);
+      bottom: -140px;
+      right: -90px;
+      animation-delay: -4s;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(-10px) scale(0.95); }
+      to { transform: translateY(14px) scale(1.05); }
+    }
+
+    .card {
+      width: min(920px, 100%);
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.66);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 26px;
+      animation: pop-in 850ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .photo-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 350px;
+      background: linear-gradient(155deg, rgba(217, 119, 6, 0.2), rgba(15, 118, 110, 0.22));
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      isolation: isolate;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #d8d8d8;
+    }
+
+    .avatar-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.3), transparent 40%),
+        linear-gradient(135deg, #0f766e, #d97706);
+    }
+
+    .photo-label {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+      z-index: 1;
+    }
+
+    .content {
+      display: grid;
+      align-content: center;
+      gap: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.12);
+      color: #0f766e;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .role {
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .role strong {
+      color: var(--accent-2);
+    }
+
+    .desc {
+      color: #374151;
+      line-height: 1.75;
+      max-width: 62ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 12px 22px rgba(217, 119, 6, 0.3);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .meta {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #475569;
+      font-size: 0.93rem;
+    }
+
+    .meta span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .message-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      display: grid;
+      gap: 10px;
+    }
+
+    .message-box h2 {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .message-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font: inherit;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.95);
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+    }
+
+    textarea.field {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .message-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    #sendStatus {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    #confettiLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10001;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.95;
+      animation: confettiFly 1200ms ease-out forwards;
+      transform-origin: center;
+    }
+
+    @keyframes confettiFly {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(0.7);
+        opacity: 0;
+      }
+    }
+
+    #flashOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10000;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+      opacity: 0;
+    }
+
+    #flashOverlay.active {
+      animation: flashPop 420ms ease-out;
+    }
+
+    @keyframes flashPop {
+      0% { opacity: 0; }
+      25% { opacity: 0.38; }
+      100% { opacity: 0; }
+    }
+
+    @media (max-width: 860px) {
+      .card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .photo-wrap {
+        min-height: 290px;
+      }
+
+      .message-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow left" aria-hidden="true"></div>
+  <div class="glow right" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-label="Digital Profile">
+    <section class="photo-wrap">
+      <img id="avatarImage" src="avatar.jpg" alt="Anh dai dien Nguyen Thu Huong">
+      <div class="avatar-fallback" id="avatarFallback" aria-hidden="true">NTH</div>
+      <span class="photo-label">Digital Profile</span>
+    </section>
+
+    <section class="content">
+      <span class="tag">Trung Anh Group</span>
+      <h1>Nguyễn Thu Hương</h1>
+      <p class="role">Chức vụ: <strong>Kinh doanh tại Trung Anh Group</strong></p>
+      <div class="actions">
+        <button class="btn primary" id="giftBtn" type="button">Tặng quà</button>
+        <a class="btn secondary" href="https://www.facebook.com/thuhuong2003/" target="_blank" rel="noopener noreferrer">Facebook cá nhân</a>
+      </div>
+
+      <form class="message-box" id="messageForm">
+        <h2>Để lại lời nhắn</h2>
+        <div class="message-grid">
+          <input class="field" id="senderName" type="text" placeholder="Tên của bạn" required>
+        </div>
+        <textarea class="field" id="senderMessage" placeholder="Nhập lời nhắn cho Nguyễn Thu Hương" required></textarea>
+        <div class="message-actions">
+          <button class="btn secondary" id="sendTelegramBtn" type="submit">Gửi vào Telegram</button>
+          <span id="sendStatus"></span>
+        </div>
+        <p class="hint">Tin nhắn sẽ được gửi vào Telegram của bạn để bạn trả lời trực tiếp.</p>
+      </form>
+    </section>
+  </main>
+
+  <canvas id="fireworks"></canvas>
+  <div id="confettiLayer" aria-hidden="true"></div>
+  <div id="flashOverlay" aria-hidden="true"></div>
+
+  <script>
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    const giftBtn = document.getElementById("giftBtn");
+    const flashOverlay = document.getElementById("flashOverlay");
+    const avatarImage = document.getElementById("avatarImage");
+    const avatarFallback = document.getElementById("avatarFallback");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const messageForm = document.getElementById("messageForm");
+    const sendStatus = document.getElementById("sendStatus");
+
+    // Set your public Telegram username (without @) for fallback send flow.
+    const TELEGRAM_USERNAME = "thuhuong2003";
+
+    const avatarSources = [
+      "avatar.jpg",
+      "avatar.png",
+      "https://www.facebook.com/photo/?fbid=7042835705830836&set=a.104840399630436",
+      "https://m.facebook.com/photo/download/?fbid=7042835705830836&set=a.104840399630436",
+      "https://www.facebook.com/photo/download/?fbid=7042835705830836&set=a.104840399630436",
+      "https://graph.facebook.com/7042835705830836/picture?type=large"
+    ];
+
+    let avatarIndex = 0;
+    let particles = [];
+    let rafId;
+
+    function setupAvatar() {
+      avatarImage.addEventListener("load", () => {
+        avatarImage.style.display = "block";
+        avatarFallback.style.display = "none";
+      });
+
+      avatarImage.addEventListener("error", () => {
+        avatarIndex += 1;
+        if (avatarIndex < avatarSources.length) {
+          avatarImage.src = avatarSources[avatarIndex];
+        } else {
+          avatarImage.style.display = "none";
+          avatarImage.alt = "Không tải được ảnh đại diện";
+          avatarFallback.style.display = "flex";
+        }
+      });
+
+      avatarImage.src = avatarSources[avatarIndex];
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+      constructor(x, y, hue, isSpark = false) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * (isSpark ? 16 : 12) + (isSpark ? 3 : 2);
+        this.x = x;
+        this.y = y;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * (isSpark ? 0.02 : 0.012) + 0.008;
+        this.size = Math.random() * (isSpark ? 2.2 : 3.6) + 1.2;
+        this.hue = hue;
+        this.isSpark = isSpark;
+      }
+
+      update() {
+        this.vx *= 0.986;
+        this.vy *= 0.986;
+        this.vy += this.isSpark ? 0.03 : 0.018;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        const alpha = Math.max(this.alpha, 0);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = this.isSpark ? "#ffffff" : `hsl(${this.hue}, 100%, 62%)`;
+        ctx.shadowBlur = this.isSpark ? 22 : 34;
+        ctx.shadowColor = this.isSpark ? "rgba(255,255,255,0.95)" : `hsl(${this.hue}, 100%, 62%)`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function burst(x, y) {
+      const baseHue = Math.random() * 360;
+      const normalCount = 190;
+      const sparkCount = 80;
+
+      for (let i = 0; i < normalCount; i += 1) {
+        particles.push(new Particle(x, y, (baseHue + i * 2.8) % 360, false));
+      }
+
+      for (let i = 0; i < sparkCount; i += 1) {
+        particles.push(new Particle(x, y, (baseHue + 180 + i * 4.2) % 360, true));
+      }
+    }
+
+    function animate() {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "rgba(2, 6, 23, 0.18)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.globalCompositeOperation = "lighter";
+      particles = particles.filter((p) => p.alpha > 0);
+
+      for (let i = 0; i < particles.length; i += 1) {
+        particles[i].update();
+        particles[i].draw();
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+
+      if (particles.length > 0) {
+        rafId = requestAnimationFrame(animate);
+      } else {
+        cancelAnimationFrame(rafId);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function triggerFlash() {
+      flashOverlay.classList.remove("active");
+      void flashOverlay.offsetWidth;
+      flashOverlay.classList.add("active");
+    }
+
+    function burstConfetti(x, y) {
+      const pieces = 120;
+      const colors = ["#f59e0b", "#ef4444", "#22c55e", "#3b82f6", "#f97316", "#ffffff"];
+
+      for (let i = 0; i < pieces; i += 1) {
+        const node = document.createElement("span");
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 120 + Math.random() * 380;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance + 180;
+        const rot = (Math.random() * 900 - 450).toFixed(0) + "deg";
+
+        node.className = "confetti";
+        node.style.left = x + "px";
+        node.style.top = y + "px";
+        node.style.background = colors[Math.floor(Math.random() * colors.length)];
+        node.style.setProperty("--dx", dx.toFixed(0) + "px");
+        node.style.setProperty("--dy", dy.toFixed(0) + "px");
+        node.style.setProperty("--rot", rot);
+        node.style.animationDuration = 900 + Math.random() * 700 + "ms";
+        node.style.width = 8 + Math.random() * 7 + "px";
+        node.style.height = 10 + Math.random() * 12 + "px";
+
+        confettiLayer.appendChild(node);
+        setTimeout(() => node.remove(), 1700);
+      }
+    }
+
+    function triggerFireworks() {
+      const bursts = 9;
+
+      triggerFlash();
+
+      for (let i = 0; i < bursts; i += 1) {
+        const x = canvas.width * (0.08 + Math.random() * 0.84);
+        const y = canvas.height * (0.08 + Math.random() * 0.62);
+        setTimeout(() => {
+          burst(x, y);
+          burstConfetti(x, y);
+        }, i * 120);
+      }
+
+      setTimeout(() => {
+        burst(canvas.width * 0.5, canvas.height * 0.3);
+        burst(canvas.width * 0.35, canvas.height * 0.45);
+        burst(canvas.width * 0.65, canvas.height * 0.45);
+      }, 420);
+
+      animate();
+    }
+
+    async function sendToTelegram(data) {
+      const response = await fetch("/api/send-message", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      let result;
+      try {
+        result = await response.json();
+      } catch (error) {
+        throw new Error("Server response is not valid JSON");
+      }
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.description || "Telegram send failed");
+      }
+    }
+
+    function openTelegramFallback(name, message) {
+      const text = [
+        "[Digital Profile] Có lời nhắn mới",
+        `Tên: ${name}`,
+        "Nội dung:",
+        message
+      ].join("\n");
+
+      const encoded = encodeURIComponent(text);
+      const fallbackUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encoded}`;
+      window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+    }
+
+    messageForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("senderName").value.trim();
+      const message = document.getElementById("senderMessage").value.trim();
+
+      if (!name || !message) {
+        sendStatus.style.color = "#b91c1c";
+        sendStatus.textContent = "Vui lòng nhập đầy đủ thông tin.";
+        return;
+      }
+
+      try {
+        sendStatus.style.color = "#0f766e";
+        sendStatus.textContent = "Đang gửi...";
+        await sendToTelegram({ name, message });
+        sendStatus.style.color = "#0f766e";
+        sendStatus.textContent = "Đã gửi vào Telegram thành công.";
+        messageForm.reset();
+      } catch (error) {
+        const msg = String(error && error.message ? error.message : "");
+        if (msg.includes("Failed to fetch") || msg.includes("Server response is not valid JSON")) {
+          sendStatus.style.color = "#b45309";
+          sendStatus.textContent = "Máy chưa chạy server Telegram. Đã mở Telegram để gửi thủ công.";
+          openTelegramFallback(name, message);
+        } else {
+          sendStatus.style.color = "#b91c1c";
+          sendStatus.textContent = `Gửi thất bại: ${msg || "Lỗi không xác định"}`;
+        }
+        console.error(error);
+      }
+    });
+
+    giftBtn.addEventListener("click", triggerFireworks);
+    window.addEventListener("resize", resizeCanvas);
+
+    resizeCanvas();
+    setupAvatar();
+  </script>
+</body>
+</html>
